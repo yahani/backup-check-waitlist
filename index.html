@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backup restore check: waitlist</title>
+<meta name="description" content="Keep your backups exactly as they are. Every week we restore the latest one in a throwaway container and tell you whether it really works. In development: join the waitlist.">
+<meta property="og:title" content="Your backups ran. But do they restore?">
+<meta property="og:description" content="A tool that checks every week that your existing database backups actually restore. In development: join the waitlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B1220;--panel:#111A2E;--line:#22304D;--ink:#F1F5F9;--quiet:#94A3B8;--teal:#2DD4BF;--green:#22C55E;--amber:#F59E0B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:72px 0 40px}
+.badge{display:inline-block;font-size:14px;font-weight:600;color:var(--amber);border:1.5px solid var(--amber);border-radius:999px;padding:4px 12px;margin-bottom:24px}
+h1{font-size:clamp(36px,7vw,60px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+h1 span{color:var(--teal);display:block}
+.lead{font-size:clamp(18px,2.6vw,21px);color:var(--quiet);margin-top:20px;max-width:620px}
+section{padding:28px 0}
+h2{font-size:26px;font-weight:700;margin-bottom:18px}
+.steps{display:grid;gap:14px}
+.step{display:flex;gap:16px;background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px}
+.num{flex:none;width:40px;height:40px;border-radius:12px;border:2px solid var(--teal);color:var(--teal);font-weight:800;display:flex;align-items:center;justify-content:center}
+.step b{display:block;margin-bottom:2px}
+.step span{color:var(--quiet);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px}
+.card b{display:block;margin-bottom:4px}
+.card p{color:var(--quiet);font-size:16px}
+.soon{color:var(--amber);font-weight:600}
+.formbox{background:#F8FAFC;color:#0F172A;border-radius:20px;padding:24px 20px;margin-top:8px}
+footer{padding:40px 0 60px;color:var(--quiet);font-size:14px}
+a{color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">In development · join the waitlist</div>
+    <h1>Your backups ran. <span>But do they restore?</span></h1>
+    <p class="lead">Keep your backups exactly as they are. Every week we restore the latest one in a throwaway container and tell you whether it really works.</p>
+  </header>
+
+  <section>
+    <h2>How it would work</h2>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><div><b>Point it at your bucket</b><span>Where your Postgres, MySQL or MongoDB dumps already land: S3, Backblaze B2 or Cloudflare R2. Read-only access.</span></div></div>
+      <div class="step"><div class="num">2</div><div><b>Weekly test restore</b><span>A small agent on your server restores the latest backup into a throwaway container, then deletes it.</span></div></div>
+      <div class="step"><div class="num">3</div><div><b>Pass or fail, every week</b><span>Tables and row counts checked. You hear about it if anything's wrong.</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="grid">
+      <div class="card"><b>Why not just a backup tool?</b><p>Most backup tools tell you a backup <em>ran</em>. This tells you it <em>restores</em>, whichever tool made it.</p></div>
+      <div class="card"><b>For freelancers and agencies</b><p>A monthly report per client: "Backups tested on 4 dates this month; all restored successfully."</p></div>
+      <div class="card"><b>Your data stays yours</b><p>Backups never touch our servers; the agent restores them on your machine.</p></div>
+      <div class="card"><b><span class="soon">Coming soon</span></b><p>"We make the backups too", for databases with no backups yet.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Would you use this?</h2>
+    <p class="lead" style="margin-top:0;margin-bottom:16px">Price idea: about $9–$15 a month, with an early-bird deal for the waitlist. We're building it only if enough people want it.</p>
+    <div class="formbox">
+      <iframe id="tally" data-tally-src="https://tally.so/embed/jel2d9?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="2076" frameborder="0" marginheight="0" marginwidth="0" title="Backup restore check: waitlist"></iframe>
+    </div>
+  </section>
+
+  <footer>
+    <p>This product is in development; nothing is built yet and no launch date is promised. Emails are used only to announce this tool. Ask anytime and we'll delete your details.</p>
+    <p style="margin-top:8px">Contact: <a href="mailto:nihayalabs@gmail.com">nihayalabs@gmail.com</a></p>
+  </footer>
+</div>
+
+<script>
+// Pass ?source=linkedin (or any other value) from this page's address on to the Tally form's hidden field.
+(function(){
+  var f=document.getElementById('tally');
+  var p=new URLSearchParams(window.location.search);
+  var src=p.get('source');
+  if(src){ f.setAttribute('data-tally-src', f.getAttribute('data-tally-src')+'&source='+encodeURIComponent(src)); }
+})();
+var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}
+</script>
+</body>
+</html>
